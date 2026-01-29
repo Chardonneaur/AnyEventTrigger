@@ -1,7 +1,10 @@
 {
     "AnyEventTrigger": {
-        "Name": "Any Event",
-        "Description": "Fires on any custom event pushed to the dataLayer, regardless of the event name.",
-        "Help": "This trigger will fire whenever any event is pushed to the dataLayer. You can use the built-in variable 'Event Name' in your tags to access the name of the event that triggered it."
+        "Name": "Regex Event",
+        "Description": "Fires on custom events matching a regex pattern. Use .* to match all events.",
+        "Help": "This trigger fires when an event name matches your regex pattern. Use the built-in variable 'Event Name' in your tags to access the name of the event that triggered it.",
+        "EventNamePattern": "Event Name Pattern (Regex)",
+        "EventNamePatternDescription": "Regular expression pattern to match event names. Use .* to match all events.",
+        "EventNamePatternHelp": "Examples: .* (all events), ^form_ (events starting with 'form_'), click|submit (events containing 'click' or 'submit'), ^(purchase|checkout)$ (exactly 'purchase' or 'checkout')"
     }
 }

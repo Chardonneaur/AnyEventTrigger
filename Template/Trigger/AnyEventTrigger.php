@@ -9,6 +9,8 @@
 
 namespace Piwik\Plugins\AnyEventTrigger\Template\Trigger;
 
+use Piwik\Piwik;
+use Piwik\Settings\FieldConfig;
 use Piwik\Plugins\TagManager\Template\Trigger\BaseTrigger;
 
 class AnyEventTrigger extends BaseTrigger
@@ -22,17 +24,17 @@ class AnyEventTrigger extends BaseTrigger
 
     public function getName()
     {
-        return 'Any Event';
+        return Piwik::translate('AnyEventTrigger_Name');
     }
 
     public function getDescription()
     {
-        return 'Fires on any custom event pushed to the dataLayer, regardless of the event name. Perfect for catching all events with a single trigger.';
+        return Piwik::translate('AnyEventTrigger_Description');
     }
 
     public function getHelp()
     {
-        return 'This trigger will fire whenever any event is pushed to the dataLayer. You can use the built-in variable "Event Name" in your tags to access the name of the event that triggered it.';
+        return Piwik::translate('AnyEventTrigger_Help');
     }
 
     public function getCategory()
@@ -47,8 +49,14 @@ class AnyEventTrigger extends BaseTrigger
 
     public function getParameters()
     {
-        // No parameters needed - this trigger matches ALL events
-        return [];
+        return [
+            $this->makeSetting('eventNamePattern', '.*', FieldConfig::TYPE_STRING, function (FieldConfig $field) {
+                $field->title = Piwik::translate('AnyEventTrigger_EventNamePattern');
+                $field->description = Piwik::translate('AnyEventTrigger_EventNamePatternDescription');
+                $field->uiControl = FieldConfig::UI_CONTROL_TEXT;
+                $field->inlineHelp = Piwik::translate('AnyEventTrigger_EventNamePatternHelp');
+            }),
+        ];
     }
 
     public function getOrder()
