@@ -1,0 +1,7 @@
+{
+    "AnyEventTrigger": {
+        "Name": "Any Event",
+        "Description": "Fires on any custom event pushed to the dataLayer, regardless of the event name.",
+        "Help": "This trigger will fire whenever any event is pushed to the dataLayer. You can use the built-in variable 'Event Name' in your tags to access the name of the event that triggered it."
+    }
+}
